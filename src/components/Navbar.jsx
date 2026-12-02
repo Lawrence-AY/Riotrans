@@ -1,0 +1,8 @@
+import { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Menu, X, Mail } from 'lucide-react';
+import '../styles/Navbar.css';
+export const links=[['/','Home'],['/about','About Us'],['/services','Services'],['/operations','Operations'],['/contact','Contact Us']];
+export function Brand({ logo = "/images/Riotrans_Ventures_Logo-bg.png" }){return <Link className="brand" to="/" aria-label="Riotrans Ventures home"><img src={logo} alt="Riotrans Ventures" width="240" height="66"/></Link>}
+export default function Navbar(){const [open,setOpen]=useState(false);const [scrolled,setScrolled]=useState(false);const location=useLocation();useEffect(()=>setOpen(false),[location]);useEffect(()=>{const update=()=>setScrolled(window.scrollY>15);window.addEventListener('scroll',update);return()=>window.removeEventListener('scroll',update)},[]);return <><div className="topbar"><div className="container"><span>Reliable logistics. Seamless delivery.</span><a href="mailto:info@riotrans.ke"><Mail size={14}/> info@riotrans.ke</a></div></div><header className={`navbar ${scrolled?'scrolled':''}`}><div className="container nav-inner"><Brand/><button className="menu-toggle" aria-label={open?'Close navigation':'Open navigation'} aria-expanded={open} aria-controls="navigation" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button><nav id="navigation" className={open?'open':''} onKeyDown={e=>{if(e.key==='Escape')setOpen(false)}}>{links.map(([to,label])=><NavLink key={to} to={to} end={to==='/'}>{label}</NavLink>)}<Link className="button nav-cta" to="/contact?type=quotation">Request a quotation</Link></nav></div></header></>}
+
